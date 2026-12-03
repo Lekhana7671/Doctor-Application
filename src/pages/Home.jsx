@@ -25,7 +25,7 @@ function Home() {
     return (
         <div>
             <center>
-                <label style={{ fontSize: "25px" }}>Search for Doctor :</label>
+                <label style={{ fontSize: "25px" }}>Search for Doctor </label>
                 <input type="text" name="search" id="search" onChange={(e) => {
                     setSerachDoctor(e.target.value)
                 }} style={{
