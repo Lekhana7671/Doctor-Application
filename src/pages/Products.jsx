@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../component/ProductCard";
 
-function UseEffetctEx() {
+function Products() {
 
     // State to store product details
     let [productData, setProductData] = useState([]);
@@ -119,4 +119,4 @@ function UseEffetctEx() {
     );
 }
 
-export default UseEffetctEx;
+export default Products;

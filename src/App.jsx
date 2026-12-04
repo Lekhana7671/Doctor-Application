@@ -3,8 +3,8 @@
 // import AddStudent from "./pages/AddStudent"
 // import UseState from "./pages/UseState"
 // import UseEffect from "./pages/UseEffect"
-import UseEffetctEx from "./pages/UseEffectEx"
 // import Home from "./pages/Home";
+import Products from "./pages/Products";
 
 function App() {
   return (
@@ -15,8 +15,8 @@ function App() {
       {/* <AddStudent/> */}
       {/* <UseState /> */}
       {/* <UseEffect /> */}
-      <UseEffetctEx />
       {/* <Home /> */}
+      <Products />
     </div>  
   )
 }
