@@ -19,7 +19,7 @@ function Home() {
         justifyContent: "flex-start",
         flexWrap: "wrap",
         gap: "20px",
-        margin: "22px"
+        margin: "22px",
     }
 
     return (
@@ -30,12 +30,12 @@ function Home() {
                     setSerachDoctor(e.target.value)
                 }} style={{
                     padding: "10px", width:
-                        "30%", borderRadius: "8px"
+                        "30%", borderRadius: "8px", border: "2px solid black"
                 }} />
             </center>
             <div style={container}>
                 {filterDoctor.length > 0 ? (filterDoctor.map((d) => (
-                    <DoctorCard key={d.id} name={d.name} age={d.age} salary={d.salary}
+                    <DoctorCard  key={d.id} name={d.name} age={d.age} salary={d.salary}
                         gender={d.gender} specialization={d.specialization} />
                 ))) : <h1>No Doctor Found ...</h1>}
             </div>

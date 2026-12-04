@@ -1,10 +1,10 @@
 // import DoctorCard from "./component/DoctorCard"
 // import AddDoctor from "./pages/AddDoctor"
 // import AddStudent from "./pages/AddStudent"
-import Home from "./pages/Home"
 // import UseState from "./pages/UseState"
 // import UseEffect from "./pages/UseEffect"
-// import UseEffetctEx from "./pages/UseEffectEx"
+import UseEffetctEx from "./pages/UseEffectEx"
+// import Home from "./pages/Home";
 
 function App() {
   return (
@@ -13,15 +13,15 @@ function App() {
       {/* <DoctorCard name="Sravallika" age={22} /> */}
       {/* <AddDoctor /> */}
       {/* <AddStudent/> */}
-      <Home />
       {/* <UseState /> */}
       {/* <UseEffect /> */}
-      {/* <UseEffetctEx /> */}
+      <UseEffetctEx />
+      {/* <Home /> */}
     </div>  
   )
 }
 
-export default App
+export default App;
 /* import React from "react";
 export default App
 class App extends React.Component{
