@@ -1,3 +1,4 @@
+
 function ProductCard({
     id = "-----",
     title = "-----",
@@ -8,41 +9,36 @@ function ProductCard({
     rating = "-----",
     count = "-----"
 }) {
-
-    let cardStyle = {
-        border: "2px solid black",
-        borderRadius: "10px",
-        width: "250px",
-        padding: "15px",
-        textAlign: "center",
-        backgroundColor: "white",
-        boxShadow: "2px 2px 8px gray"
-    };
-
     return (
-        <div style={cardStyle}>
+        <div className="product-card">
 
-            <h3>Id: {id}</h3>
+            <div className="product-image">
+                <img src={image} alt={title} />
+            </div>
 
-            <img
-                src={image}
-                alt={title}
-                height="180"
-                width="180"
-                style={{ objectFit: "contain" }}
-            />
+            <div className="product-details">
 
-            <h3>{title}</h3>
+                <p className="product-category">{category}</p>
 
-            <h3>Price: ${price}</h3>
+                <h3 className="product-title">{title}</h3>
 
-            <p>{description}</p>
+                <p className="product-description">
+                    {description}
+                </p>
 
-            <h4>Category: {category}</h4>
+                <h2 className="product-price">
+                    ${price}
+                </h2>
 
-            <h4>Rating: ⭐ {rating}</h4>
+                <div className="product-rating">
+                    ⭐ {rating} <span>({count} reviews)</span>
+                </div>
 
-            <h4>Count: {count}</h4>
+                <button className="cart-btn">
+                    Add to Cart
+                </button>
+
+            </div>
 
         </div>
     );

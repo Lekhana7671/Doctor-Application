@@ -1,67 +1,95 @@
+
 import { useEffect, useState } from "react";
 import ProductCard from "../component/ProductCard";
 
 function UseEffetctEx() {
 
+    // State to store product details
     let [productData, setProductData] = useState([]);
 
+    // State to store search input
     let [searchProduct, setSearchProduct] = useState("");
 
+    // State to handle loading
+    let [loading, setLoading] = useState(true);
+
+    // State to handle errors
+    let [error, setError] = useState("");
+
+    // Fetch product details from API
     useEffect(() => {
 
         fetch("https://fakestoreapi.com/products")
 
-            .then((resp) => resp.json())
+            .then((resp) => {
+                if (!resp.ok) {
+                    throw new Error("Unable to fetch products");
+                }
+
+                return resp.json();
+            })
 
             .then((data) => {
                 setProductData(data);
             })
 
-            .catch((error) => console.log(error));
+            .catch((error) => {
+                console.log(error);
+                setError(error.message);
+            })
+
+            .finally(() => {
+                setLoading(false);
+            });
 
     }, []);
 
-    // Filtering products based on title
-
+    // Filter products based on title
     let filterProduct = productData.filter((d) => {
         return d.title.toLowerCase().includes(searchProduct.toLowerCase());
     });
 
-    // Container styling
-
-    let container = {
-        display: "flex",
-        justifyContent: "flex-start",
-        flexWrap: "wrap",
-        gap: "20px",
-        margin: "22px"
-    };
-
     return (
-        <div>
+        <div className="shop-container">
 
-            <center>
-                <h2>Search for Products</h2>
+            {/* Header section */}
+
+            <header className="shop-header">
+                <h1>SHOPZONE</h1>
+                <p>Discover products you'll love!</p>
+            </header>
+
+            {/* Search section */}
+
+            <div className="search-section">
+
+                <h2>Explore Our Products</h2>
 
                 <input
                     type="text"
-                    name="search"
-                    placeholder="Enter product name..."
+                    placeholder="Search products..."
+                    value={searchProduct}
                     onChange={(e) => {
                         setSearchProduct(e.target.value);
                     }}
-                    style={{
-                        padding: "10px",
-                        width: "30%",
-                        borderRadius: "8px",
-                        border: "2px solid black"
-                    }}
+                    className="search-input"
                 />
-            </center>
 
-            <div style={container}>
+            </div>
 
-                {filterProduct.length > 0 ? (
+            {/* Product display section */}
+
+            <div className="product-container">
+
+                {loading ? (
+
+                    <h2>Loading Products...</h2>
+
+                ) : error ? (
+
+                    <h2>{error}</h2>
+
+                ) : filterProduct.length > 0 ? (
 
                     filterProduct.map((d) => (
 
@@ -81,7 +109,7 @@ function UseEffetctEx() {
 
                 ) : (
 
-                    <h1>No Product Found...</h1>
+                    <h2>No Products Found...</h2>
 
                 )}
 
