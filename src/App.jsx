@@ -1,22 +1,33 @@
-// import DoctorCard from "./component/DoctorCard"
-// import AddDoctor from "./pages/AddDoctor"
-// import AddStudent from "./pages/AddStudent"
-// import UseState from "./pages/UseState"
-// import UseEffect from "./pages/UseEffect"
-// import Home from "./pages/Home";
+import DoctorCard from "./component/DoctorCard"
+import AddDoctor from "./pages/AddDoctor"
+import AddStudent from "./pages/AddStudent"
+import UseState from "./pages/UseState"
+import UseEffect from "./pages/UseEffect"
+import Home from "./pages/Home";
 import Products from "./pages/Products";
-
+import {BrowserRouter, Routes, Route} from "react-router-dom"
+import Navbar from "./component/Navbar"
+import UpdateDoctor from "./pages/UpdateDoctor"
+import AddDoctor1 from "./pages/AddDoctor"
 function App() {
   return (
     <div>
-      {/* <DoctorCard name="Lekhana" age={21} salary={100000} gender="Female" specialization="AI" /> */}
-      {/* <DoctorCard name="Sravallika" age={22} /> */}
-      {/* <AddDoctor /> */}
+      <DoctorCard name="Lekhana" age={21} salary={100000} gender="Female" specialization="AI" /> 
+      <DoctorCard name="Sravallika" age={22} />
+      {/* <AddDoctor1 /> */}
       {/* <AddStudent/> */}
       {/* <UseState /> */}
       {/* <UseEffect /> */}
       {/* <Home /> */}
-      <Products />
+      {/* <Products /> */}
+      {/* <BrowserRouter>
+      <Navbar />
+          <Routes>
+            <Route path="/" element={<Home/>} />               
+            <Route path="/addDoctor" element={<AddDoctor/>} />
+            <Route path="/updateDoctor/:id" element={<UpdateDoctor/>} /> 
+          </Routes>
+      </BrowserRouter> */}
     </div>  
   )
 }

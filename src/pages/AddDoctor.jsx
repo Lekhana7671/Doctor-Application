@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function AddDoctor() {
+function AddDoctor1() {
     let [name, setName] = useState("");
     let [salary, setSalary] = useState("");
     let [age, setAge] = useState("");
@@ -23,7 +23,7 @@ function AddDoctor() {
     }
     return (
         <>
-            <form onSubmit={handleData}>
+            <form style={{justifyContent: "flex-center"}}onSubmit={handleData}>
                 <h1>Add Doctor</h1>
                 <input type="text" name="name" value={name} placeholder="Enter your Name" onChange={(e) => { setName(e.target.value) }} /> <br /><br />
                 <input type="text" name="salary" value={salary} placeholder="Enter your Salary" onChange={(e) => { setSalary(e.target.value) }} /> <br /><br />
@@ -36,4 +36,4 @@ function AddDoctor() {
     )
 }
 
-export default AddDoctor;
+export default AddDoctor1;

@@ -1,3 +1,5 @@
+// import { useNavigate } from "react-router-dom"
+
 /* function DoctorCard(props){
     return(
         <div>
@@ -10,14 +12,16 @@
     )
 }
 export default DoctorCard */
-function DoctorCard({name="-----", salary="-----", age="-----", gender="-----", specialization="-----"}){
+function DoctorCard({id="-----", name="-----", salary="-----", age="-----", gender="-----", specialization="-----"}){
+    // let nav = useNavigate();
     return(
         <div style = {{border: "2px solid black", borderRadius: "5px", width: "20%", padding: "15px"}}>
-            <h3>Name: {name}</h3>
-            <h3>Salary: {salary}</h3>
-            <h3>Gender: {gender}</h3>
-            <h3>Age: {age}</h3>
-            <h3>Specialization: {specialization}</h3>
+            <h3 style={{ marginBottom: "15px" }}>Name: {name}</h3>
+            <h3 style={{ marginBottom: "15px" }}>Salary: {salary}</h3>
+            <h3 style={{ marginBottom: "15px" }}>Gender: {gender}</h3>
+            <h3 style={{ marginBottom: "15px" }}>Age: {age}</h3>
+            <h3 style={{ marginBottom: "15px" }}>Specialization: {specialization}</h3>
+            {/* <button onClick={( )=> nav("/updateDoctor/"+ id )}>Update Doctor</button> */}
         </div>
      )
 }

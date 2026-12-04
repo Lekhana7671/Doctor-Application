@@ -35,7 +35,7 @@ function Home() {
             </center>
             <div style={container}>
                 {filterDoctor.length > 0 ? (filterDoctor.map((d) => (
-                    <DoctorCard  key={d.id} name={d.name} age={d.age} salary={d.salary}
+                    <DoctorCard  key={d.id} id={d.id} name={d.name} age={d.age} salary={d.salary}
                         gender={d.gender} specialization={d.specialization} />
                 ))) : <h1>No Doctor Found ...</h1>}
             </div>
