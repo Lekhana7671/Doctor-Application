@@ -1,15 +1,25 @@
 import { useEffect, useState } from "react";
 import DoctorCard from "../component/DoctorCard";
-
+import axios from 'axios'
 function Home() {
     let [doctorData, setDoctorData] = useState([]);
     let [searchDoctor, setSerachDoctor] = useState("")
-    useEffect(() => {
+    /* useEffect(() => {
         fetch("https://api-bdti.onrender.com/doctors")
             .then((resp) => (resp.json()))
             .then((data) => { setDoctorData(data) })
             .catch((error) => (console.log(error)))
-    }, [])
+    }, []) */
+    async function getDoctors(params) {
+        let resp = await axios.get('https://api-bdti.onrender.com/doctors');
+        console.log(resp);
+        setDoctorData(resp.data);
+    }
+
+    useEffect(() => {
+        getDoctors();
+    }, []);
+
     let filterDoctor = doctorData.filter((d) => {
         return d.name.toLowerCase().includes(searchDoctor.toLowerCase())
     })
@@ -20,6 +30,12 @@ function Home() {
         flexWrap: "wrap",
         gap: "20px",
         margin: "22px",
+    }
+    let handleDelete = (id) => {
+        let resp = axios.delete(`https://api-bdti.onrender.com/doctors/${id}`)
+        console.log(resp)
+        alert("Doctor deleted Successfully!!")
+        getDoctors()
     }
 
     return (
@@ -35,8 +51,8 @@ function Home() {
             </center>
             <div style={container}>
                 {filterDoctor.length > 0 ? (filterDoctor.map((d) => (
-                    <DoctorCard  key={d.id} id={d.id} name={d.name} age={d.age} salary={d.salary}
-                        gender={d.gender} specialization={d.specialization} />
+                    <DoctorCard key={d.id} id={d.id} name={d.name} age={d.age} salary={d.salary}
+                        gender={d.gender} specialization={d.specialization} handleDelete={handleDelete} />
                 ))) : <h1>No Doctor Found ...</h1>}
             </div>
         </div>

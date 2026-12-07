@@ -9,25 +9,28 @@ import {BrowserRouter, Routes, Route} from "react-router-dom"
 import Navbar from "./component/Navbar"
 import UpdateDoctor from "./pages/UpdateDoctor"
 import AddDoctor1 from "./pages/AddDoctor"
+import PageNotFound from "./pages/PageNotFound"
+import './App.css'
 function App() {
   return (
     <div>
-      <DoctorCard name="Lekhana" age={21} salary={100000} gender="Female" specialization="AI" /> 
-      <DoctorCard name="Sravallika" age={22} />
-      {/* <AddDoctor1 /> */}
+      {/* <DoctorCard name="Lekhana" age={21} salary={100000} gender="Female" specialization="AI" /> 
+      <DoctorCard name="Sravallika" age={22} /> */}
+      {/* <AddDoctor /> */}
       {/* <AddStudent/> */}
       {/* <UseState /> */}
       {/* <UseEffect /> */}
       {/* <Home /> */}
       {/* <Products /> */}
-      {/* <BrowserRouter>
+      <BrowserRouter>
       <Navbar />
           <Routes>
             <Route path="/" element={<Home/>} />               
             <Route path="/addDoctor" element={<AddDoctor/>} />
             <Route path="/updateDoctor/:id" element={<UpdateDoctor/>} /> 
+            <Route path="*" element={<PageNotFound/>} />
           </Routes>
-      </BrowserRouter> */}
+      </BrowserRouter>
     </div>  
   )
 }
