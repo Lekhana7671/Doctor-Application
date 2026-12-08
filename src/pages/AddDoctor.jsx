@@ -8,7 +8,7 @@ function AddDoctor1() {
     let [gender, setGender] = useState("");
     let [specialization, setSpecialization] = useState("");
     let nav = useNavigate()
-    let handleData = (e) => {
+    let handleData = async (e) => {
         e.preventDefault()
         console.log("Name :" + name)
         console.log("Salary :" + salary)
@@ -17,7 +17,7 @@ function AddDoctor1() {
         console.log("Specialization :" + specialization)
         let doctorDetails = { name, salary, age, gender, specialization }
         try {
-            let resp = axios.post('https://api-bdti.onrender.com/doctors/', doctorDetails)
+            let resp = await axios.post('https://api-bdti.onrender.com/doctors/', doctorDetails)
             alert('Doctor Details added successfully ...')
             nav('/')
         } catch (error) {

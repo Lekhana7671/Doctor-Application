@@ -11,6 +11,8 @@ import UpdateDoctor from "./pages/UpdateDoctor"
 import AddDoctor1 from "./pages/AddDoctor"
 import PageNotFound from "./pages/PageNotFound"
 import './App.css'
+import Login from "./pages/Login"
+import ProtectedRoute from "./component/ProtectedRoute"
 function App() {
   return (
     <div>
@@ -26,9 +28,10 @@ function App() {
       <Navbar />
           <Routes>
             <Route path="/" element={<Home/>} />               
-            <Route path="/addDoctor" element={<AddDoctor/>} />
+            <Route path="/addDoctor" element={<ProtectedRoute><AddDoctor/></ProtectedRoute>} />
             <Route path="/updateDoctor/:id" element={<UpdateDoctor/>} /> 
             <Route path="*" element={<PageNotFound/>} />
+            <Route path="/login" element={<Login />} />
           </Routes>
       </BrowserRouter>
     </div>  

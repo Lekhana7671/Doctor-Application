@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom"
 export default DoctorCard */
 function DoctorCard({ id = "-----", name = "-----", salary = "-----", age = "-----", gender = "-----", specialization = "-----", handleDelete }) {
     let nav = useNavigate();
+    let user = localStorage.getItem("user")
     return (
         <div style={{ border: "2px solid black", borderRadius: "5px", width: "20%", padding: "15px" }}>
             <h3 style={{ marginBottom: "15px" }}>Name: {name}</h3>
@@ -21,24 +22,27 @@ function DoctorCard({ id = "-----", name = "-----", salary = "-----", age = "---
             <h3 style={{ marginBottom: "15px" }}>Gender: {gender}</h3>
             <h3 style={{ marginBottom: "15px" }}>Age: {age}</h3>
             <h3 style={{ marginBottom: "15px" }}>Specialization: {specialization}</h3>
-            <button style={{
-                backgroundColor: "#0F766E",
-                color: "#FFFFFF",
-                border: "none",
-                padding: "8px 12px",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontWeight: "bold", marginRight: "10px"
-            }} onClick={() => nav("/updateDoctor/" + id)}>Update Doctor</button>
-            <button style={{
-                backgroundColor: "#0F766E",
-                color: "#FFFFFF",
-                border: "none",
-                padding: "8px 12px",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontWeight: "bold"
-            }} onClick={() => { handleDelete(id) }}>Delete Doctor</button>
+            {
+                user ? (<><button style={{
+                    backgroundColor: "#0F766E",
+                    color: "#FFFFFF",
+                    border: "none",
+                    padding: "8px 12px",
+                    borderRadius: "6px",
+                    cursor: "pointer",
+                    fontWeight: "bold", marginRight: "10px"
+                }} onClick={() => nav("/updateDoctor/" + id)}>Update Doctor</button>
+                    <button style={{
+                        backgroundColor: "#0F766E",
+                        color: "#FFFFFF",
+                        border: "none",
+                        padding: "8px 12px",
+                        borderRadius: "6px",
+                        cursor: "pointer",
+                        fontWeight: "bold"
+                    }} onClick={() => { handleDelete(id) }}>Delete Doctor</button></>) : (<></>)
+            }
+
         </div>
     )
 }

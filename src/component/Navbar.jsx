@@ -10,6 +10,11 @@ function Navbar1() {
         color: "white",
         marginBottom: "15px"
     }
+    let user = localStorage.getItem("user")
+    let handleLogout = () => {
+        localStorage.removeItem("user")
+        nav("/")
+    }
     return (
         <>
             <div style={container}>
@@ -33,7 +38,26 @@ function Navbar1() {
                         border: "none",
                         fontWeight: "bold",
                         cursor: "pointer"
-                    }} onClick={() => { nav("/addDoctor/") }}>Add Doctor</button>
+                    }} onClick={() => { nav("/addDoctor/") }}>Add Doctor</button> &nbsp;
+                    {
+                        user ? (<button style={{
+                        padding: "6px 14px",
+                        borderRadius: "9px",
+                        backgroundColor: "white",
+                        color: "#0F766E",
+                        border: "none",
+                        fontWeight: "bold",
+                        cursor: "pointer"
+                    }} onClick={() => { handleLogout() }}>Logout</button>) : (<button style={{
+                        padding: "6px 14px",
+                        borderRadius: "9px",
+                        backgroundColor: "white",
+                        color: "#0F766E",
+                        border: "none",
+                        fontWeight: "bold",
+                        cursor: "pointer"
+                    }} onClick={() => { nav("/login") }}>Login</button>)
+                    }
                 </nav>
             </div>
         </>

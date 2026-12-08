@@ -10,11 +10,11 @@ function UpdateDoctor() {
     let [gender, setGender] = useState("");
     let [specialization, setSpecialization] = useState("");
     let nav = useNavigate()
-    let handleData = (e) => {
+    let handleData = async (e) => {
             e.preventDefault();
             try {
                 let updateDoctor = { name, gender, age, salary, specialization }
-                let resp = axios.put(`https://api-bdti.onrender.com/doctors/${id}`, updateDoctor)
+                let resp = await axios.put(`https://api-bdti.onrender.com/doctors/${id}`, updateDoctor)
                 console.log(resp)
                 alert("Doctor details updated successfully!!")
                 nav("/")
