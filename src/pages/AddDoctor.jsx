@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from 'axios'
 import { useNavigate } from "react-router-dom";
-function AddDoctor1() {
+function AddDoctor() {
     let [name, setName] = useState("");
     let [salary, setSalary] = useState("");
     let [age, setAge] = useState("");
@@ -18,7 +18,7 @@ function AddDoctor1() {
         let doctorDetails = { name, salary, age, gender, specialization }
         try {
             let resp = await axios.post('https://api-bdti.onrender.com/doctors/', doctorDetails)
-            alert('Doctor Details added successfully ...')
+            alert('Doctor Details added successfully!!')
             nav('/')
         } catch (error) {
             console.log(error)
@@ -53,4 +53,4 @@ function AddDoctor1() {
     )
 }
 
-export default AddDoctor1;
+export default AddDoctor;

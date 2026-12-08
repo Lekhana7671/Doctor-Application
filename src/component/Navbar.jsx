@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom"
-function Navbar1() {
+function Navbar() {
     let nav = useNavigate()
     let container = {
         display: "flex",
@@ -63,4 +63,4 @@ function Navbar1() {
         </>
     )
 }
-export default Navbar1;
+export default Navbar;

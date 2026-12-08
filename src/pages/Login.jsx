@@ -12,7 +12,7 @@ function Login() {
             let resp = await axios.post('https://api-bdti.onrender.com/login', { email, password })
             console.log(resp)
             if (resp.status == 200) {
-                alert("Login details successfully....")
+                alert("Login details successfully!!")
                 localStorage.setItem("user", resp.data.patient.email)
                 nav("/")
             }
