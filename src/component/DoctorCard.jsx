@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router-dom"
+import { useContext } from "react";
+import { UserContext } from "../context/ContextData";
 
 /* function DoctorCard(props){
     return(
@@ -14,7 +16,8 @@ import { useNavigate } from "react-router-dom"
 export default DoctorCard */
 function DoctorCard({ id = "-----", name = "-----", salary = "-----", age = "-----", gender = "-----", specialization = "-----", handleDelete }) {
     let nav = useNavigate();
-    let user = localStorage.getItem("user")
+    // let user = localStorage.getItem("user")
+    let {user} = useContext(UserContext)
     return (
         <div style={{ border: "2px solid black", borderRadius: "5px", width: "20%", padding: "15px" }}>
             <h3 style={{ marginBottom: "15px" }}>Name: {name}</h3>

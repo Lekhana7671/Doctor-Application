@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DoctorCard from "../component/DoctorCard";
 import axios from 'axios'
 function Home() {
@@ -20,10 +20,15 @@ function Home() {
         getDoctors();
     }, []);
 
-    let filterDoctor = doctorData.filter((d) => {
+    let filterDoctor = useMemo(() => {
+        return(
+            console.log("UseMemo Calling"),
+            doctorData.filter((d) => {
         return d.name.toLowerCase().includes(searchDoctor.toLowerCase())
-    })
-
+     } )
+    ) 
+    },[doctorData, searchDoctor])
+    
     let container = {
         display: "flex",
         justifyContent: "flex-start",

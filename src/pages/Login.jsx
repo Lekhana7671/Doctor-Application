@@ -1,19 +1,22 @@
 import axios from "axios"
-import { useState } from "react"
+import { useContext, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { UserContext } from "../context/ContextData"
 
 function Login() {
     let [email, setEmail] = useState("")
     let [password, setPassword] = useState("")
     let nav = useNavigate()
+    let{loginUser} = useContext(UserContext)
     let handleSubmit = async (e) => {
         e.preventDefault()
         try {
             let resp = await axios.post('https://api-bdti.onrender.com/login', { email, password })
             console.log(resp)
             if (resp.status == 200) {
-                alert("Welcome back! Login successful.")
-                localStorage.setItem("user", resp.data.patient.email)
+                alert("Welcome back!! Login successful.")
+                // localStorage.setItem("user", resp.data.patient.email)
+                loginUser(resp.data.patient.email)
                 nav("/")
             }
         }

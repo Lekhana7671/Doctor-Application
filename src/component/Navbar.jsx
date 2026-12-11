@@ -1,4 +1,6 @@
 import { Link, useNavigate } from "react-router-dom"
+import { UserContext } from "../context/ContextData"
+import { useContext } from "react"
 function Navbar() {
     let nav = useNavigate()
     let container = {
@@ -10,11 +12,12 @@ function Navbar() {
         color: "white",
         marginBottom: "15px"
     }
-    let user = localStorage.getItem("user")
+    /* let user = localStorage.getItem("user")
     let handleLogout = () => {
         localStorage.removeItem("user")
         nav("/")
-    }
+    } */
+   let {user, logoutUser} = useContext(UserContext)
     return (
         <>
             <div style={container}>
@@ -48,7 +51,7 @@ function Navbar() {
                         border: "none",
                         fontWeight: "bold",
                         cursor: "pointer"
-                    }} onClick={() => { handleLogout() }}>Logout</button>) : (<button style={{
+                    }} onClick={() => { logoutUser() }}>Logout</button>) : (<button style={{
                         padding: "6px 14px",
                         borderRadius: "9px",
                         backgroundColor: "white",
