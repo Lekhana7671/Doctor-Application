@@ -22,3 +22,49 @@ input{
   border-radius: 5px;
   border: 2px solid black;
 }
+
+@media (max-width: 900px) {
+  
+  #root > div > div:first-child {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  
+  form {
+    width: 60%;
+    margin: 50px 20px;
+  }
+
+  
+  #search {
+    width: 60% !important;
+  }
+
+  center + div > div {
+    width: calc(50% - 46px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  
+  #root > div > div:first-child {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  form {
+    width: calc(100% - 70px);
+    margin: 25px 15px;
+    padding: 25px 18px;
+  }
+
+  #search {
+    width: 90% !important;
+  }
+
+  center + div > div {
+    width: calc(100% - 34px) !important;
+  }
+}

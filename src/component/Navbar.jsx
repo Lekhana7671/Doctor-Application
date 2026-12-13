@@ -5,7 +5,7 @@ function Navbar() {
     let nav = useNavigate()
     let container = {
         display: "flex",
-        padding: "15px",
+        padding: "5px",
         alignItems: "center",
         justifyContent: "space-around",
         backgroundColor: "#0F766E",
