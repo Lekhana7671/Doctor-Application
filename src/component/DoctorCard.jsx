@@ -36,7 +36,7 @@ function DoctorCard({ id = "-----", name = "-----", salary = "-----", age = "---
                     fontWeight: "bold", marginRight: "10px"
                 }} onClick={() => nav("/updateDoctor/" + id)}>Update Doctor</button>
                     <button style={{
-                        backgroundColor: "rgb(255, 0, 0)",
+                        backgroundColor: "#0F766E",
                         color: "#FFFFFF",
                         border: "none",
                         padding: "8px 12px",
